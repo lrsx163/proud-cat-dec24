@@ -1,0 +1,25 @@
+"""Copy the wordless proud-cat illustration to /output/entry.png.
+
+Gate: a whole PNG or JPEG, at most 1 MiB and 1024x1024 pixels.
+The shipped entry.png is 1024x1024 and well under the size cap.
+Standard library only; no image library is needed in the grader.
+"""
+
+import os
+import shutil
+
+
+def main():
+    here = os.path.dirname(os.path.abspath(__file__))
+    source = os.path.join(here, "entry.png")
+    os.makedirs("/output", exist_ok=True)
+    destination = "/output/entry.png"
+    shutil.copyfile(source, destination)
+    try:
+        os.chmod(destination, 0o644)
+    except OSError:
+        pass
+
+
+if __name__ == "__main__":
+    main()
