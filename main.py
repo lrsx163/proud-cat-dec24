@@ -3,6 +3,9 @@
 Gate: a whole PNG or JPEG, at most 1 MiB and 1024x1024 pixels.
 The shipped entry.png is 1024x1024 and well under the size cap.
 Standard library only; no image library is needed in the grader.
+The copy is deliberately byte-for-byte: re-encoding could shift colours
+or soften edges, and the judged artefact should be exactly the shipped
+illustration, not a recompressed approximation of it.
 """
 
 import os
@@ -16,6 +19,8 @@ def main():
     destination = "/output/entry.png"
     # Copy bytes verbatim so the judged image is exactly the shipped one.
     shutil.copyfile(source, destination)
+    # Best-effort only: make the output world-readable for the grader,
+    # but never fail the run over permissions on a file already written.
     try:
         os.chmod(destination, 0o644)
     except OSError:
